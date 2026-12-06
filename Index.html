@@ -1,0 +1,14 @@
+<script>
+const defaults = { theme: "light", compact: false };
+const preferences = { theme: "dark", compact: true };
+localStorage.setItem("preferences", JSON.stringify(preferences));
+
+let saved = defaults;
+try {
+const parsed = JSON.parse(localStorage.getItem("preferences")) || {};
+if (parsed && parsed.theme) {
+    saved = parsed;
+}
+} catch {}
+console.log(saved.theme);
+</script>
